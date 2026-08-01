@@ -47,7 +47,7 @@ app.get("/dashboard", async (req, res) => {
     if (!req.session.user) return res.send("Non sei loggato.");
 
     const guilds = await axios.get("https://discord.com/api/users/@me/guilds", {
-        headers: { Authorization: `Bot MTUzMzE1MzQ0MjIxMjg3MjI3Mw.Gdjo0R.ET6EzPyRWQ-rSVJnR7kfbn14Yv3X_6HLXhiTR8` }
+        headers: { Authorization: `Bot MTUzMzE1MzQ0MjIxMjg3MjI3Mw.GJna-Q.A4Otca0THNxbgODM2TQuHOeDIL4dO-MnOAC2hwMTUzMzE1MzQ0MjIxMjg3MjI3Mw.GJna-Q.A4Otca0THNxbgODM2TQuHOeDIL4dO-MnOAC2hw` }
     });
 
     let html = `<h1 style="color:white;font-family:sans-serif;">Dashboard Tickord</h1>`;
