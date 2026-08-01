@@ -2,11 +2,10 @@ const express = require("express");
 const axios = require("axios");
 const app = express();
 
-const CLIENT_ID = "INSERISCI_CLIENT_ID";
-const CLIENT_SECRET = "INSERISCI_CLIENT_SECRET";
-const REDIRECT_URI = "https://TUO-DOMINIO/callback";
+const CLIENT_ID = "1533153442212872273";
+const CLIENT_SECRET = "yJ_yJm2T_rP8HADTWAng69RacxSNOoee";
+const REDIRECT_URI = "https://verifica-discord.onrender.com";
 
-// LOGIN DISCORD
 app.get("/login", (req, res) => {
     const url =
         `https://discord.com/oauth2/authorize?client_id=${CLIENT_ID}` +
@@ -15,7 +14,6 @@ app.get("/login", (req, res) => {
     res.redirect(url);
 });
 
-// CALLBACK DISCORD
 app.get("/callback", async (req, res) => {
     const code = req.query.code;
 
@@ -38,31 +36,14 @@ app.get("/callback", async (req, res) => {
 
         res.send(`
             <h1 style="font-family:sans-serif;">
-                Verifica completata!<br>
-                Utente verificato: ${user.data.username}
+                ✔ Verifica completata!<br>
+                Utente: ${user.data.username}
             </h1>
         `);
 
     } catch (err) {
-        res.send("Errore nella verifica Discord.");
+        res.send("❌ Errore nella verifica Discord.");
     }
-});
-
-// ENDPOINT VERIFICA (Linked Roles / Bot)
-app.get("/api/verify", (req, res) => {
-    const userId = req.query.user_id;
-
-    // LOGICA DI VERIFICA
-    const verified = true;
-
-    if (!verified) {
-        return res.json({
-            verified: false,
-            reason: "Non hai i requisiti."
-        });
-    }
-
-    return res.json({ verified: true });
 });
 
 app.listen(3000, () => console.log("Tickord backend attivo"));
